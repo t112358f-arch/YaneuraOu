@@ -1104,7 +1104,7 @@ namespace {
         const auto scores = networks().network[bucket].PropagatePairFromAccumulator(
             accumulator.accumulation, pos.side_to_move(),
             networks().network[shared_bucket_index_for(bucket)], buffer, buffer2);
-        const std::int32_t raw_output = scores.a + scores.b;
+        const std::int64_t raw_output = scores.a + scores.b;
         const int kScoreDivisor = FV_SCALE;
 #else
         const auto output = networks().network[bucket].PropagateFromAccumulator(
@@ -1124,7 +1124,7 @@ namespace {
         // 数値結果は完全に一致する)。
         const auto scores = networks().network[bucket].PropagatePair(
             transformed_features, networks().network[shared_bucket_index_for(bucket)], buffer, buffer2);
-        const std::int32_t raw_output = scores.a + scores.b;
+        const std::int64_t raw_output = scores.a + scores.b;
         const int kScoreDivisor = FV_SCALE;
 #else
         const auto output = networks().network[bucket].Propagate(transformed_features, buffer);
